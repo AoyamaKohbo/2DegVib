@@ -18,35 +18,41 @@
   </head>
 
   <body>
-    <h3>２自由度振動系の振動方程式</h3>
+    <h3>２自由度振動系の運動方程式</h3>
     
     <p> 下図の二つのバネにより支持された剛体棒の2自由度運動モデルを説明します。</p>
 
     <img src="FigOf2degMotion.jpg" width=400px>
 
-    <p>剛体棒の質量を\(m\)、慣性モーメントを\(I=\alpha ml^2\)とします。
-      二つのバネの弾性定数を\(k_1\)、\(k_2\)、
+    <p>剛体棒の質量を\(m\)、慣性モーメントを\(I\)とします。
+      二つのバネの復元力を\(f_1\)、\(f_2\)、
       バネの支持間隔を\(2l\)、剛体棒重心位置を\(x_G\)、剛体棒重心の変位を\(y_G\)、
-      剛体棒の傾きを\(\theta\)、\(\eta=x_G/l\)とします。
+      剛体棒の傾きを\(\theta\)とします。
       剛体棒の運動方程式は次式となります。</p>
       \begin{align}
         \left.
           \begin{array}{@{\,}rcl}
             m\ddot y_G&=&f_1+f_2\cr
-            \alpha ml^2\ddot \theta&=&f_2-f_1
+            I\ddot \theta&=&(1-x_G)lf_2-(1+x_G)lf_1
           \end{array}
         \right\}\label{eq:2DegMotionEqn}
       \end{align}
 
-    <p>二つのバネの復元力\(f_1=-k_1y_1\)、\(f_2=-k_2y_2\)です。</p>
-    <p>\(y_G=(y_1+y_2)/2+x_G\theta\)、\(\theta=(y_2-y_1)/2l\)を次式で記述します。<p>
+    <p>\(y_G=(y_1+y_2)/2+x_G\theta\)、\(\theta=(y_2-y_1)/2l\)となるので、
+      運動方程式\eqref{eq:2DegMotionEqn}の左辺を次式で記述します。<p>
       \begin{align}
         \left[
           \begin{array}{@{\,}l}
-            y_G\\
-            l\theta
+            \ddot y_G\\
+            I\ddot \theta
           \end{array}
         \right]=
+            \left[
+      \begin{array}{@{\,}cc}
+        m & 0\\
+        0 & I
+      \end{array}
+      \right]
         \left[
           \begin{array}{@{\,}cc}
             \displaystyle\frac{1-\eta}{2} &  \displaystyle\frac{1+\eta}{2}\\
@@ -55,49 +61,14 @@
         \right] 
         \left[
           \begin{array}{@{\,}l}
-            y_{1}\\
-            y_{2}
+            \ddot y_{1}\cr
+            \ddot y_{2}
           \end{array}
         \right]\label{eq:Trans}
       \end{align}
 
-    </p>運動方程式\eqref{eq:2DegMotionEqn}に代入します。</p>
-    \begin{align}
-    m\left[
-    \begin{array}{@{\,}cc}
-    \displaystyle\frac{1-\eta}{2} &  \displaystyle\frac{1+\eta}{2}\\
-    - \displaystyle\frac{\alpha}{2} &  \displaystyle\frac{\alpha}{2}
-    \end{array}
-    \right] 
-   \left[
-    \begin{array}{@{\,}l}
-    \ddot y_{1}\\
-    \ddot y_{2}
-    \end{array}
-    \right]
-    +
-    \left[
-    \begin{array}{@{\,}cc}
-    k_1 & k_2\\
-    -(1+\eta)k_1 & (1-\eta)k_2
-    \end{array}
-    \right]
-    \left[
-    \begin{array}{@{\,}l}
-    y_{1}\\
-    y_{2}
-    \end{array}
-    \right]
-    =
-     \left[
-    \begin{array}{@{\,}l}
-    0\\
-    0
-    \end{array}
-    \right]   
-    \label{eq:MatVec2}
-    \end{align}
-    <p>\(b_1=k_1/m\)、\(b_2=k_2/m\)</p>
+    </p>\(I=\alpha ml^2\)、\(\eta=x_G/l\)、\(v_1 = f_1/m\)、\(v_2 = f_2/m\)として、
+    式\eqref{eq:Trans}を用いて運動方程式\eqref{eq:2DegMotionEqn}を次式として記述します。</p>
     \begin{align}
     \left[
     \begin{array}{@{\,}cc}
@@ -117,7 +88,7 @@
     \ddot y_{2}
     \end{array}
     \right]
-    +
+    =
     \left[
     \begin{array}{@{\,}cc}
     1 & 1\\
@@ -125,65 +96,54 @@
     \end{array}
     \right]
     \left[
-    \begin{array}{@{\,}cc}
-     b_1 & 0\\
-     0 & b_2
+    \begin{array}{@{\,}l}
+    v_{1}\\
+    v_{2}
     \end{array}
     \right]
-    \left[
-    \begin{array}{@{\,}l}
-    y_{1}\\
-    y_{2}
-    \end{array}
-    \right]
-    =
-     \left[
-    \begin{array}{@{\,}l}
-    0\\
-    0
-    \end{array}
-    \right]   
     \label{eq:MatVec}
     \end{align}      
-
-      \begin{align}
-       {\bf y} =
+  <p>ここで、行列とベクトルを下記のように導入します。</p>    
+    \begin{align}
+      {\bf y} =
+       \left[
+        \begin{array}{@{\,}c}
+         y_1\cr
+         y_2
+        \end{array}
+       \right],~~~
+      {\bf v} =
+       \left[
+        \begin{array}{@{\,}c}
+         v_1\cr
+         v_2
+        \end{array}
+       \right],~~~
+       {\bf M} =
         \left[
-          \begin{array}{@{\,}c}
-            y_1\cr
-            y_2
-          \end{array}
-        \right],~~~
-        {\bf M} =
-        \left[
-          \begin{array}{@{\,}cc}
-            1 & 0\cr
-            0 &  \alpha
-          \end{array}
-        \right],~~~
-        {\bf B} =
-        \left[
-          \begin{array}{@{\,}cc}
-            b_1 & 0\cr
-            0 &  b_2
-          \end{array}
+         \begin{array}{@{\,}cc}
+          1 & 0\cr
+          0 &  \alpha
+         \end{array}
         \right],~~~
         {\bf T} =
         \left[
-          \begin{array}{@{\,}cc}
-            \displaystyle\frac{1-\eta}{2} &  \displaystyle\frac{1+\eta}{2}\\
-            -\displaystyle\frac{1}{2} &  \displaystyle\frac{1}{2}
-          \end{array}
+         \begin{array}{@{\,}cc}
+          \displaystyle\frac{1-\eta}{2} &  \displaystyle\frac{1+\eta}{2}\\
+          -\displaystyle\frac{1}{2} &  \displaystyle\frac{1}{2}
+         \end{array}
         \right] \label{eq:MatT}
       \end{align}
-
+    <p>運動方程式\eqref{eq:MatVec}は次式となります。</p>
       \begin{align}
-       {\bf T}^T{\bf M}{\bf T}\ddot{\bf y} + {\bf B}{\bf y}={\bf 0}
+       {\bf M}{\bf T}\ddot{\bf y} = ({\bf T}^T)^{-1}{\bf v}\label{eq:MotionEq}
       \end{align}
 
-  <p>\({\bf J}={\bf T}^T{\bf M}{\bf T}\)</p>
+  <p>さらに、\({\bf J}={\bf T}^T{\bf M}{\bf T}\)とすると、
+    運動方程式\eqref{eq:MotionEq}は次式となります。
+  </p>
       \begin{align}
-       {\bf J}\ddot{\bf y} + {\bf B}{\bf y}={\bf 0}
+       {\bf J}\ddot{\bf y} = {\bf v}\label{eq:MotionEq2}
       \end{align}
 
   <p><a href="https://aoyamakohbo.github.io/Craftlogy/">->TOP</a></p>
